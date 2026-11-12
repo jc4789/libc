@@ -229,7 +229,7 @@ cfg_if! {
 
 pub use core::ffi::c_void;
 
-#[allow(unused_imports)] // needed while the module is empty on some platforms
+#[allow(unused_imports, unreachable_pub)] // needed while the module is empty on some platforms
 pub use new::*;
 
 cfg_if! {
@@ -335,6 +335,14 @@ cfg_if! {
 
         mod wasi;
         pub use crate::wasi::*;
+
+        prelude!();
+    } else if #[cfg(target_os = "nocturne")] {
+        mod primitives;
+        pub use crate::primitives::*;
+
+        mod nocturne;
+        pub use crate::nocturne::*;
 
         prelude!();
     } else if #[cfg(target_os = "xous")] {

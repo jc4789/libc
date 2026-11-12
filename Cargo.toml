@@ -1,6 +1,6 @@
 [package]
 name = "libc"
-version = "1.0.0-alpha.5"
+version = "0.2.191"
 keywords = ["libc", "ffi", "bindings", "operating", "system"]
 categories = ["external-ffi-bindings", "no-std", "os"]
 include = [
@@ -184,18 +184,12 @@ std = []
 rustc-dep-of-std = ["rustc-std-workspace-core"]
 extra_traits = []
 
-[workspace]
-members = [
-    "ctest",
-    "ctest-test",
-    "libc-test",
-]
 
-[workspace.lints.rust]
+[lints.rust]
 # FIXME(cleanup): make ident usage consistent in each file
 unused_qualifications = "allow"
 
-[workspace.lints.clippy]
+[lints.clippy]
 # Enable pedantic lints - use this manually once in a while, but don't enable by default
 # pedantic = { level = "warn", priority = -1 }
 
@@ -212,8 +206,6 @@ unnecessary_semicolon = "warn"
 # FIXME(clippy): these should be fixed if possible
 unnecessary_cast = "allow"  # some casts like `as usize` are only needed for some targets
 
-[lints]
-workspace = true
 
 [package.metadata.cargo-semver-checks.lints]
 # Alignment is an internal detail that users must not rely upon

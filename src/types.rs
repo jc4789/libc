@@ -128,7 +128,7 @@ pub(crate) const fn u8_slice_cast_char_slice(x: &[u8]) -> &[c_char] {
 // FIXME(msrv): we can switch to `copy_from_slice` in 1.87.
 #[must_use]
 #[allow(dead_code)]
-pub const fn replace_array_items<T: Copy, const N: usize>(
+pub(crate) const fn replace_array_items<T: Copy, const N: usize>(
     mut dst: [T; N],
     src: &[T],
     start: usize,
