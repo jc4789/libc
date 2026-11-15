@@ -209,6 +209,10 @@
 // Allowed globally, the warning is enabled in individual modules as we work through them
 #![allow(unsafe_op_in_unsafe_fn)]
 #![cfg_attr(libc_deny_warnings, deny(warnings))]
+// Nocturne: the rust tree builds this crate as a path crate (library/libc), so bootstrap gives it the lints of
+// the tree's own crates (-W unreachable-pub, with warnings denied). Upstream's build takes it from the registry,
+// where cargo caps a dependency's lints.
+#![allow(unreachable_pub)]
 // Attributes needed when building as part of the standard library
 #![cfg_attr(feature = "rustc-dep-of-std", feature(link_cfg, no_core))]
 #![cfg_attr(feature = "rustc-dep-of-std", allow(internal_features))]
